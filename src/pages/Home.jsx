@@ -19,6 +19,7 @@ import CloudOutlinedIcon from "@mui/icons-material/CloudOutlined";
 import ShowChartIcon from "@mui/icons-material/ShowChart";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import CodeIcon from "@mui/icons-material/Code";
+import LibraryMusicIcon from "@mui/icons-material/LibraryMusic";
 
 const projects = [
   {
@@ -44,12 +45,25 @@ const projects = [
     title: "Zerodha Clone",
     description:
       "A responsive frontend inspired by Zerodha, featuring a clean trading-platform layout. Currently in development.",
-    status: "Coming Soon",
+    status: "Completed",
     type: "Finance UI",
     icon: <ShowChartIcon sx={{ fontSize: 38 }} />,
     gradient: "linear-gradient(135deg, #334155, #4f46e5)",
     technologies: ["React", "Material UI", "Responsive Design"],
     route: "/zerodha",
+    disabled: false,
+  },
+ {
+    id: 3,
+    title: "Spotify Replica",
+    description:
+      "A Spotify-style music player UI in React featuring playlist & track views, search filtering, HTML5 Audio API playback controls, and global Context state.",
+    status: "In Progress",
+    type: "Music Player UI",
+    icon: <LibraryMusicIcon sx={{ fontSize: 38 }} />,
+    gradient: "linear-gradient(135deg, #1db954, #1ed760)",
+    technologies: ["React", "HTML5 Audio API", "Context API", "Responsive Design"],
+    route: "/spotify",
     disabled: false,
   },
 ];

@@ -1,0 +1,755 @@
+
+/* =====================================
+   1. GLOBAL RESET
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =====================================
+   2. MAIN APP LAYOUT
+===================================== */
+
+.app {
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) 175px;
+  grid-template-rows: minmax(0, 1fr) 55px;
+  gap: 5px;
+  padding: 5px;
+  background: #000;
+}
+
+/* =====================================
+   3. LEFT SIDEBAR
+===================================== */
+
+.sidebar {
+  background: #080808;
+  border-radius: 7px;
+  padding: 15px 10px;
+  overflow-y: auto;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.logo span {
+  color: #1ed760;
+  font-size: 22px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navigation a {
+  color: #b3b3b3;
+  padding: 10px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  background: #252525;
+  color: #fff;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #242424;
+  margin: 17px 0;
+}
+
+.sidebar-playlists h4 {
+  font-size: 9px;
+  color: #999;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.sidebar-playlists {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sidebar-playlists a {
+  font-size: 11px;
+  color: #b3b3b3;
+  transition: 0.3s;
+}
+
+.sidebar-playlists a:hover {
+  color: white;
+}
+
+/* =====================================
+   4. MAIN CONTENT AREA
+===================================== */
+
+.main-content {
+  background: linear-gradient(
+    to bottom,
+    #252525 0%,
+    #171717 30%,
+    #121212 65%,
+    #101010 100%
+  );
+
+  border-radius: 7px;
+  padding: 12px 17px 25px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+/* =====================================
+   5. TOP NAVIGATION
+===================================== */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.history-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.history-buttons button {
+  background: #080808;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upgrade-btn {
+  background: #292929;
+  border: 1px solid #454545;
+  color: white;
+  border-radius: 20px;
+  padding: 7px 15px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.profile-btn {
+  width: 28px;
+  height: 28px;
+  background: #303030;
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* =====================================
+   6. WELCOME SECTION
+===================================== */
+
+.welcome-section {
+  margin-bottom: 16px;
+}
+
+.welcome-section h1 {
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* =====================================
+   7. SHORTCUT PLAYLIST GRID
+===================================== */
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.shortcut-card {
+  height: 50px;
+  background: #292929;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.shortcut-card:hover {
+  background: #3a3a3a;
+}
+
+.shortcut-cover {
+  width: 48px;
+  height: 50px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #527d78, #202020);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+}
+
+.shortcut-card:nth-child(2) .shortcut-cover {
+  background: linear-gradient(135deg, #d4a27a, #383838);
+}
+
+.shortcut-card:nth-child(3) .shortcut-cover {
+  background: linear-gradient(135deg, #77a9a6, #263b42);
+}
+
+.shortcut-card:nth-child(4) .shortcut-cover {
+  background: linear-gradient(135deg, #b69b80, #363636);
+}
+
+.shortcut-card:nth-child(5) .shortcut-cover {
+  background: linear-gradient(135deg, #999999, #353535);
+}
+
+.shortcut-card:nth-child(6) .shortcut-cover {
+  background: linear-gradient(135deg, #b18a69, #292929);
+}
+
+.shortcut-card h4 {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.shortcut-card p {
+  color: #b3b3b3;
+  font-size: 9px;
+}
+
+/* =====================================
+   8. SEARCH BAR
+===================================== */
+
+.search-container {
+  margin: 15px 0;
+}
+
+.search-container input {
+  width: 100%;
+  max-width: 350px;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid #383838;
+  outline: none;
+  background: #242424;
+  color: white;
+  font-size: 11px;
+  transition: 0.3s;
+}
+
+.search-container input:focus {
+  border-color: #fff;
+  background: #303030;
+}
+
+.search-container input::placeholder {
+  color: #aaa;
+}
+
+/* =====================================
+   9. PLAYLIST SECTION
+===================================== */
+
+.playlist-section {
+  margin-top: 15px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.section-heading a {
+  color: #aaa;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.section-heading a:hover {
+  color: white;
+}
+
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.playlist-card {
+  background: #181818;
+  padding: 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.3s;
+  min-width: 0;
+}
+
+.playlist-card:hover {
+  background: #282828;
+  transform: translateY(-3px);
+}
+
+.playlist-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: linear-gradient(135deg, #739a9a, #293b3c);
+  box-shadow: 0 5px 15px #0005;
+}
+
+.cover-1 {
+  background: linear-gradient(135deg, #ba8b70, #252525);
+}
+
+.cover-2 {
+  background: linear-gradient(135deg, #6c8888, #343434);
+}
+
+.cover-3 {
+  background: linear-gradient(135deg, #555, #111);
+}
+
+.cover-4 {
+  background: linear-gradient(135deg, #d1b39c, #464646);
+}
+
+.playlist-card h3 {
+  font-size: 11px;
+  margin-bottom: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-card p {
+  font-size: 9px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.playlist-card small {
+  font-size: 8px;
+  color: #777;
+}
+
+.no-results {
+  color: #aaa;
+  padding: 20px 0;
+  font-size: 13px;
+}
+
+/* =====================================
+   10. RIGHT ACTIVITY PANEL
+===================================== */
+
+.right-panel {
+  background: #101010;
+  border-left: 1px solid #252525;
+  border-radius: 7px;
+  padding: 15px 10px;
+  overflow-y: auto;
+}
+
+.activity-section,
+.recent-section {
+  margin-bottom: 25px;
+}
+
+.right-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.right-heading h2 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.right-heading span {
+  color: #aaa;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.friend-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.friend-avatar {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.friend-card h4 {
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+
+.friend-card p {
+  color: #999;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+/* =====================================
+   11. RECENTLY PLAYED
+===================================== */
+
+.recent-section {
+  border-top: 1px solid #292929;
+  padding-top: 15px;
+}
+
+.recent-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.recent-cover {
+  width: 25px;
+  height: 25px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #6d8edb, #25365e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.recent-1 {
+  background: linear-gradient(135deg, #f7a45f, #743e24);
+}
+
+.recent-2 {
+  background: linear-gradient(135deg, #48c4a2, #176b62);
+}
+
+.recent-card h4 {
+  font-size: 9px;
+  margin-bottom: 3px;
+}
+
+.recent-card p {
+  color: #999;
+  font-size: 8px;
+}
+
+/* =====================================
+   12. BOTTOM PLAYER BAR
+===================================== */
+
+.player-bar {
+  grid-column: 1 / -1;
+  background: #181818;
+  border-top: 1px solid #333;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  padding: 5px 10px;
+  min-width: 0;
+}
+
+/* NOW PLAYING */
+
+.now-playing {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.song-cover {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #719c94, #343434);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.now-playing h4 {
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.now-playing p {
+  color: #aaa;
+  font-size: 8px;
+}
+
+/* PLAYER CONTROLS */
+
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.player-controls button {
+  background: transparent;
+  color: #aaa;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.player-controls button:hover {
+  color: #fff;
+}
+
+.player-controls .play-button {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.player-controls .play-button:hover {
+  transform: scale(1.1);
+}
+
+/* PROGRESS BAR */
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 75%;
+}
+
+.progress-container span {
+  color: #aaa;
+  font-size: 8px;
+}
+
+.progress-bar {
+  height: 4px;
+  flex: 1;
+  background: #555;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 45%;
+  height: 100%;
+  background: #1ed760;
+  border-radius: 10px;
+}
+
+/* VOLUME */
+
+.player-volume {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.volume-bar {
+  width: 65px;
+  height: 4px;
+  background: #555;
+  border-radius: 10px;
+}
+
+.volume-bar div {
+  width: 60%;
+  height: 100%;
+  background: white;
+  border-radius: 10px;
+}
+
+/* =====================================
+   13. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+
+  .app {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .right-panel {
+    display: none;
+  }
+
+  .playlist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) 65px;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    grid-column: 1;
+    padding: 15px;
+  }
+
+  .shortcut-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .playlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-bar {
+    grid-column: 1;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+  }
+
+  .player-center {
+    align-items: flex-end;
+  }
+
+  .player-controls {
+    gap: 10px;
+  }
+
+  .progress-container,
+  .player-volume {
+    display: none;
+  }
+
+  .upgrade-btn {
+    display: none;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .shortcut-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .playlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome-section h1 {
+    font-size: 23px;
+  }
+
+}
