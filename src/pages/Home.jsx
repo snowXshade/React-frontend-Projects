@@ -201,7 +201,7 @@ function Home() {
               display: { xs: "none", sm: "block" },
             }}
           >
-            02 PROJECTS
+            03 PROJECTS
           </Typography>
         </Stack>
 
